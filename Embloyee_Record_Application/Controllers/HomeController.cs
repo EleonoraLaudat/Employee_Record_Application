@@ -1,6 +1,6 @@
+
 using Embloyee_Record_Application.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace Embloyee_Record_Application.Controllers
 {
@@ -16,7 +16,13 @@ namespace Embloyee_Record_Application.Controllers
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-       
+        [ResponseCache(
+            Duration = 0,
+            Location = ResponseCacheLocation.None,
+            NoStore = true)]
+        public IActionResult Error()
+        {
+            return View();
+        }
     }
 }

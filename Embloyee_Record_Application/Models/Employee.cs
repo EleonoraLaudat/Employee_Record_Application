@@ -19,7 +19,7 @@ namespace Embloyee_Record_Application.Models
         // One-to-Many relationship with Role
 
         [ForeignKey("Role")]
-        public int DepartmentID { get; set; }
-        public Role Role { get; set; }; //Reference navigation property
+        public int RoleID { get; set; }
+        public Role Role { get; set; } //Reference navigation property
     }
 }

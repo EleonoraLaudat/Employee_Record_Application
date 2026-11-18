@@ -1,7 +1,14 @@
+using Microsoft.EntityFrameworkCore;
+using Embloyee_Record_Application.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+var connectionString = builder.Configuration.GetConnectionString("EmpManagementConnection"); //from app settings.json
+builder.Services.AddDbContext<appDBContext>(options => options.UseSqlServer //register the db context with the connection string
+                (connectionString));
 
 var app = builder.Build();
 
