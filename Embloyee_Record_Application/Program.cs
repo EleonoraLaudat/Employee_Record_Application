@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Embloyee_Record_Application.Data;
+using Employee_Record_Application.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

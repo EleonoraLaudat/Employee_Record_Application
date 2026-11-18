@@ -1,8 +1,8 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
-using Embloyee_Record_Application.Models;
+using Employee_Record_Application.Models;
 
-namespace Embloyee_Record_Application.Data
+namespace Employee_Record_Application.Data
 {
     public class appDBContext : DbContext
     {

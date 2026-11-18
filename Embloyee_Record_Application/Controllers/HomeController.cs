@@ -1,8 +1,8 @@
 
-using Embloyee_Record_Application.Models;
+using Employee_Record_Application.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Embloyee_Record_Application.Controllers
+namespace Employee_Record_Application.Controllers
 {
     public class HomeController : Controller
     {
