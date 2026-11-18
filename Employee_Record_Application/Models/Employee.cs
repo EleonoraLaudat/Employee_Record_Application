@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Embloyee_Record_Application.Models
+namespace Employee_Record_Application.Models
 {
     public class Employee
     {

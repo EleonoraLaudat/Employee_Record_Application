@@ -1,0 +1,52 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Services</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+            body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            main {
+                flex: 1;
+            }
+
+            footer {
+                text-align: center;
+                padding: 20px;
+                background-color: #f8f9fa;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="container-fluid bg-light py-3">
+        <h1>Employee Services</h1>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p class="mb-1 fw-semibold">Eleonora Laudat</p>
+        <p class="mb-0">Enterprise Software Systems</p>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

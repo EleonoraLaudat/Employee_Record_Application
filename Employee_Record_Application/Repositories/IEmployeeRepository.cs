@@ -1,4 +1,9 @@
-﻿using Employee_Record_Application.Models;
+﻿
+using Employee_Record_Application.Data;
+using Employee_Record_Application.Models;
+using Employee_Record_Application.Data;
+using Employee_Record_Application.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace Employee_Record_Application.Repositories
 {

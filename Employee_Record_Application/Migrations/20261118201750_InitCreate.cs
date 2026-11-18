@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Embloyee_Record_Application.Migrations
+namespace Employee_Record_Application.Migrations
 {
     /// <inheritdoc />
     public partial class InitCreate : Migration

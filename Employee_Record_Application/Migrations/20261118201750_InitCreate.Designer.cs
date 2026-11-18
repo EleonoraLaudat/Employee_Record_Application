@@ -25,7 +25,7 @@ namespace Employee_Record_Application.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Embloyee_Record_Application.Models.Employee", b =>
+            modelBuilder.Entity("Employee_Record_Application.Models.Employee", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -77,7 +77,7 @@ namespace Employee_Record_Application.Migrations
                     b.ToTable("Employees");
                 });
 
-            modelBuilder.Entity("Embloyee_Record_Application.Models.Role", b =>
+            modelBuilder.Entity("Employee_Record_Application.Models.Role", b =>
                 {
                     b.Property<int>("RoleID")
                         .ValueGeneratedOnAdd()
@@ -94,9 +94,9 @@ namespace Employee_Record_Application.Migrations
                     b.ToTable("Roles");
                 });
 
-            modelBuilder.Entity("Embloyee_Record_Application.Models.Employee", b =>
+            modelBuilder.Entity("Employee_Record_Application.Models.Employee", b =>
                 {
-                    b.HasOne("Embloyee_Record_Application.Models.Role", "Role")
+                    b.HasOne("Employee_Record_Application.Models.Role", "Role")
                         .WithMany("Employees")
                         .HasForeignKey("RoleID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -105,7 +105,7 @@ namespace Employee_Record_Application.Migrations
                     b.Navigation("Role");
                 });
 
-            modelBuilder.Entity("Embloyee_Record_Application.Models.Role", b =>
+            modelBuilder.Entity("Employee_Record_Application.Models.Role", b =>
                 {
                     b.Navigation("Employees");
                 });
