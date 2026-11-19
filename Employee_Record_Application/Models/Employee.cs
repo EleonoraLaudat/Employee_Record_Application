@@ -16,6 +16,8 @@ namespace Employee_Record_Application.Models
         public string Position { get; set; }
         public decimal Salary { get; set; }
 
+        public string PasswordHash { get; set; }
+
         // One-to-Many relationship with Role
 
         [ForeignKey("Role")]

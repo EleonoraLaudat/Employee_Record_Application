@@ -1,23 +1,50 @@
-using Microsoft.EntityFrameworkCore;
+
 using Employee_Record_Application.Data;
+using Employee_Record_Application.Models;
 using Employee_Record_Application.Repositories;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-var connectionString = builder.Configuration.GetConnectionString("EmpManagementConnection"); //from app settings.json
-builder.Services.AddDbContext<appDBContext>(options => options.UseSqlServer //register the db context with the connection string
-                (connectionString));
+// Database connection
+var connectionString = builder.Configuration.GetConnectionString("EmpManagementConnection");
 
+builder.Services.AddDbContext<appDBContext>(options =>
+    options.UseSqlServer(connectionString));
 
-builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>(); //register the repository with the DI container
-builder.Services.AddScoped<IRoleRepository, RoleRepository>(); //register the repository with the DI container//>
+// Register repositories
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+
+// Register password hashing service
+builder.Services.AddScoped<IPasswordHasher<Employee>,
+    PasswordHasher<Employee>>();
+
+//Register cookie authentication
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Home/Index";
+        options.AccessDeniedPath = "/Home/AccessDenied";
+
+        options.Cookie.Name = "EmployeeRecordAuth";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+        options.SlidingExpiration = true;
+    });
+
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+//Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -27,7 +54,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthorization();
+app.UseAuthentication(); //Identifies the logged-in user
+app.UseAuthorization();  //Checks the user's permissions
 
 app.MapStaticAssets();
 
@@ -35,6 +63,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();
