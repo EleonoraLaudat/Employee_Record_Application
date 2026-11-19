@@ -1,27 +1,42 @@
-﻿@{
-    ViewData["Title"] = "Employee Services";
+﻿@model Employee_Record_Application.Models.AdminLoginViewModel
+
+@{
+    ViewData["Title"] = "Admin Login";
 }
 
-<div class="text-center mt-5">
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Admin Login</h1>
 
-    <h1 class="display-2 fw-bold mb-5">
-        Admin Login
-    </h1>
+    <form asp-action="adminLogin" method="post">
 
-    <div class="d-flex justify-content-center gap-4">
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
 
-        <a asp-controller="Home"
-           asp-action="empLogin"
-           class="btn btn-primary btn-lg rounded-pill px-5 py-3 fs-4">
-            Employee Login
-        </a>
+       <div class="mb-3">
+    <label asp-for="EmployeeId" class="form-label">
+        Employee ID
+    </label>
 
-        <a asp-controller="Home"
-           asp-action="adminLogin"
-           class="btn btn-primary btn-lg rounded-pill px-5 py-3 fs-4">
-            Admin Login
-        </a>
+    <input asp-for="EmployeeId"
+           type="number"
+           class="form-control" />
 
-    </div>
+    <span asp-validation-for="EmployeeId"
+          class="text-danger"></span>
+</div>
 
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">
+                Password
+            </label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Login
+        </button>
+
+    </form>
 </div>

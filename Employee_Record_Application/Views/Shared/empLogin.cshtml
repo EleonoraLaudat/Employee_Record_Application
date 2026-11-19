@@ -13,22 +13,17 @@
              class="text-danger"></div>
 
         <div class="mb-3">
-            <label asp-for="FirstName" class="form-label">
-                First Name
-            </label>
-            <input asp-for="FirstName" class="form-control" />
-            <span asp-validation-for="FirstName"
-                  class="text-danger"></span>
-        </div>
+    <label asp-for="EmployeeId" class="form-label">
+        Employee ID
+    </label>
 
-        <div class="mb-3">
-            <label asp-for="LastName" class="form-label">
-                Last Name
-            </label>
-            <input asp-for="LastName" class="form-control" />
-            <span asp-validation-for="LastName"
-                  class="text-danger"></span>
-        </div>
+    <input asp-for="EmployeeId"
+           type="number"
+           class="form-control" />
+
+    <span asp-validation-for="EmployeeId"
+          class="text-danger"></span>
+</div>
 
         <div class="mb-3">
             <label asp-for="Password" class="form-label">

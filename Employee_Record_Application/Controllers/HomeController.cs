@@ -1,3 +1,4 @@
+
 using Employee_Record_Application.Data;
 using Employee_Record_Application.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -33,6 +34,13 @@ namespace Employee_Record_Application.Controllers
             return View();
         }
 
+        [HttpGet]
+        public IActionResult adminLogin()
+        {
+            return View();
+        }
+
+        // EMPLOYEE LOGIN
         [HttpPost]
         public async Task<IActionResult> empLogin(
             EmployeeLoginViewModel model)
@@ -42,34 +50,30 @@ namespace Employee_Record_Application.Controllers
                 return View(model);
             }
 
-            var employees = await _context.Employees
+            var employee = await _context.Employees
                 .Include(e => e.Role)
-                .Where(e =>
-                    e.FirstName == model.FirstName &&
-                    e.LastName == model.LastName)
-                .ToListAsync();
+                .FirstOrDefaultAsync(e => e.Id == model.EmployeeId);
 
-            // Names must identify exactly one account.
-            if (employees.Count != 1)
+            // Check whether the employee ID exists.
+            if (employee == null)
             {
                 ModelState.AddModelError("",
-                    "Invalid employee name or password.");
+                    "Invalid employee ID or password.");
 
                 return View(model);
             }
 
-            var employee = employees[0];
-
-            // Only accounts with the Employee role can use this login.
+            // Only employees can use the employee login.
             if (employee.Role == null ||
                 employee.Role.RoleName != "Employee")
             {
                 ModelState.AddModelError("",
-                    "Invalid employee name or password.");
+                    "Invalid employee ID or password.");
 
                 return View(model);
             }
 
+            // Verify the password.
             var result = _passwordHasher.VerifyHashedPassword(
                 employee,
                 employee.PasswordHash,
@@ -78,18 +82,23 @@ namespace Employee_Record_Application.Controllers
             if (result == PasswordVerificationResult.Failed)
             {
                 ModelState.AddModelError("",
-                    "Invalid employee name or password.");
+                    "Invalid employee ID or password.");
 
                 return View(model);
             }
 
+            // Create authentication claims.
             var claims = new List<Claim>
-{
-    new Claim(ClaimTypes.NameIdentifier, employee.Id.ToString()),
-    new Claim(ClaimTypes.Name,
-        employee.FirstName + " " + employee.LastName),
-    new Claim(ClaimTypes.Role, employee.Role.RoleName)
-};
+            {
+                new Claim(ClaimTypes.NameIdentifier,
+                    employee.Id.ToString()),
+
+                new Claim(ClaimTypes.Name,
+                    employee.FirstName + " " + employee.LastName),
+
+                new Claim(ClaimTypes.Role,
+                    employee.Role.RoleName)
+            };
 
             var identity = new ClaimsIdentity(
                 claims,
@@ -97,11 +106,86 @@ namespace Employee_Record_Application.Controllers
 
             var principal = new ClaimsPrincipal(identity);
 
+            // Create authentication cookie.
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme,
                 principal);
 
             return RedirectToAction("Index", "Employee");
+        }
+
+        // ADMIN LOGIN
+        [HttpPost]
+        public async Task<IActionResult> adminLogin(
+            EmployeeLoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var admin = await _context.Employees
+                .Include(e => e.Role)
+                .FirstOrDefaultAsync(e => e.Id == model.EmployeeId);
+
+            // Check whether the administrator ID exists.
+            if (admin == null)
+            {
+                ModelState.AddModelError("",
+                    "Invalid administrator ID or password.");
+
+                return View(model);
+            }
+
+            // Only administrators can use the admin login.
+            if (admin.Role == null ||
+                admin.Role.RoleName != "Admin")
+            {
+                ModelState.AddModelError("",
+                    "Invalid administrator ID or password.");
+
+                return View(model);
+            }
+
+            // Verify the password.
+            var result = _passwordHasher.VerifyHashedPassword(
+                admin,
+                admin.PasswordHash,
+                model.Password);
+
+            if (result == PasswordVerificationResult.Failed)
+            {
+                ModelState.AddModelError("",
+                    "Invalid administrator ID or password.");
+
+                return View(model);
+            }
+
+            // Create authentication claims.
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier,
+                    admin.Id.ToString()),
+
+                new Claim(ClaimTypes.Name,
+                    admin.FirstName + " " + admin.LastName),
+
+                new Claim(ClaimTypes.Role,
+                    admin.Role.RoleName)
+            };
+
+            var identity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme);
+
+            var principal = new ClaimsPrincipal(identity);
+
+            // Create authentication cookie.
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                principal);
+
+            return RedirectToAction("Index", "Admin");
         }
     }
 }
