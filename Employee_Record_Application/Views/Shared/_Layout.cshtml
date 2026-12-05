@@ -31,7 +31,34 @@
 
     <!--Header-->
     <header class="container-fluid bg-light py-3">
-        <h1>Employee Services</h1>
+
+        <div class="d-flex justify-content-between
+            align-items-center">
+
+            <h1>Employee Services</h1>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="d-flex align-items-center gap-3">
+
+                    <span>@User.Identity.Name</span>
+
+                    <form asp-controller="Home"
+                          asp-action="Logout"
+                          method="post">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Logout
+                        </button>
+
+                    </form>
+
+                </div>
+            }
+
+        </div>
+
     </header>
 
     <main class="container">

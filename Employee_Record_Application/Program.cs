@@ -44,6 +44,20 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+
+    var context = scope.ServiceProvider
+        .GetRequiredService<appDBContext>();
+
+    var passwordHasher = scope.ServiceProvider
+        .GetRequiredService<IPasswordHasher<Employee>>();
+
+    await DbInitializer.InitializeAsync(
+        context, passwordHasher);
+}
+
 //Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

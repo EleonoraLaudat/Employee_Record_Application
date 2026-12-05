@@ -1,4 +1,3 @@
-
 using Employee_Record_Application.Data;
 using Employee_Record_Application.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -13,7 +12,9 @@ namespace Employee_Record_Application.Controllers
     public class HomeController : Controller
     {
         private readonly appDBContext _context;
-        private readonly IPasswordHasher<Employee> _passwordHasher;
+
+        private readonly IPasswordHasher<Employee>
+            _passwordHasher;
 
         public HomeController(
             appDBContext context,
@@ -28,11 +29,39 @@ namespace Employee_Record_Application.Controllers
             return View();
         }
 
+        // EMPLOYEE LOGIN
+
         [HttpGet]
         public IActionResult empLogin()
         {
             return View();
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> empLogin(
+            EmployeeLoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            bool authenticated = await AuthenticateAsync(
+                model.EmployeeId,
+                model.Password,
+                "Employee");
+
+            if (!authenticated)
+            {
+                ModelState.AddModelError("",
+                    "Invalid employee ID or password.");
+
+                return View(model);
+            }
+
+            return RedirectToAction("Index", "Employee");
+        }
+
+        // ADMIN LOGIN
 
         [HttpGet]
         public IActionResult adminLogin()
@@ -40,152 +69,106 @@ namespace Employee_Record_Application.Controllers
             return View();
         }
 
-        // EMPLOYEE LOGIN
         [HttpPost]
-        public async Task<IActionResult> empLogin(
-            EmployeeLoginViewModel model)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> adminLogin(
+            AdminLoginViewModel model)
         {
             if (!ModelState.IsValid)
+                return View(model);
+
+            bool authenticated = await AuthenticateAsync(
+                model.EmployeeId,
+                model.Password,
+                "Admin");
+
+            if (!authenticated)
             {
+                ModelState.AddModelError("",
+                    "Invalid administrator ID or password.");
+
                 return View(model);
             }
 
+            return RedirectToAction("Index", "Admin");
+        }
+
+        // SHARED AUTHENTICATION LOGIC
+
+        private async Task<bool> AuthenticateAsync(
+            int employeeId,
+            string password,
+            string requiredRole)
+        {
             var employee = await _context.Employees
                 .Include(e => e.Role)
-                .FirstOrDefaultAsync(e => e.Id == model.EmployeeId);
+                .FirstOrDefaultAsync(
+                    e => e.Id == employeeId);
 
-            // Check whether the employee ID exists.
-            if (employee == null)
+            if (employee == null ||
+                employee.Role == null ||
+                employee.Role.RoleName != requiredRole ||
+                string.IsNullOrWhiteSpace(employee.PasswordHash))
             {
-                ModelState.AddModelError("",
-                    "Invalid employee ID or password.");
-
-                return View(model);
+                return false;
             }
 
-            // Only employees can use the employee login.
-            if (employee.Role == null ||
-                employee.Role.RoleName != "Employee")
-            {
-                ModelState.AddModelError("",
-                    "Invalid employee ID or password.");
-
-                return View(model);
-            }
-
-            // Verify the password.
-            var result = _passwordHasher.VerifyHashedPassword(
-                employee,
-                employee.PasswordHash,
-                model.Password);
+            var result =
+                _passwordHasher.VerifyHashedPassword(
+                    employee,
+                    employee.PasswordHash,
+                    password);
 
             if (result == PasswordVerificationResult.Failed)
-            {
-                ModelState.AddModelError("",
-                    "Invalid employee ID or password.");
+                return false;
 
-                return View(model);
-            }
-
-            // Create authentication claims.
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.NameIdentifier,
+                new Claim(
+                    ClaimTypes.NameIdentifier,
                     employee.Id.ToString()),
 
-                new Claim(ClaimTypes.Name,
-                    employee.FirstName + " " + employee.LastName),
+                new Claim(
+                    ClaimTypes.Name,
+                    employee.FirstName + " " +
+                    employee.LastName),
 
-                new Claim(ClaimTypes.Role,
+                new Claim(
+                    ClaimTypes.Role,
                     employee.Role.RoleName)
             };
 
             var identity = new ClaimsIdentity(
                 claims,
-                CookieAuthenticationDefaults.AuthenticationScheme);
+                CookieAuthenticationDefaults
+                    .AuthenticationScheme);
 
             var principal = new ClaimsPrincipal(identity);
 
-            // Create authentication cookie.
             await HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme,
+                CookieAuthenticationDefaults
+                    .AuthenticationScheme,
                 principal);
 
-            return RedirectToAction("Index", "Employee");
+            return true;
         }
 
-        // ADMIN LOGIN
+        // LOGOUT
+
         [HttpPost]
-        public async Task<IActionResult> adminLogin(
-            EmployeeLoginViewModel model)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
         {
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
+            await HttpContext.SignOutAsync(
+                CookieAuthenticationDefaults
+                    .AuthenticationScheme);
 
-            var admin = await _context.Employees
-                .Include(e => e.Role)
-                .FirstOrDefaultAsync(e => e.Id == model.EmployeeId);
+            return RedirectToAction("Index");
+        }
 
-            // Check whether the administrator ID exists.
-            if (admin == null)
-            {
-                ModelState.AddModelError("",
-                    "Invalid administrator ID or password.");
-
-                return View(model);
-            }
-
-            // Only administrators can use the admin login.
-            if (admin.Role == null ||
-                admin.Role.RoleName != "Admin")
-            {
-                ModelState.AddModelError("",
-                    "Invalid administrator ID or password.");
-
-                return View(model);
-            }
-
-            // Verify the password.
-            var result = _passwordHasher.VerifyHashedPassword(
-                admin,
-                admin.PasswordHash,
-                model.Password);
-
-            if (result == PasswordVerificationResult.Failed)
-            {
-                ModelState.AddModelError("",
-                    "Invalid administrator ID or password.");
-
-                return View(model);
-            }
-
-            // Create authentication claims.
-            var claims = new List<Claim>
-            {
-                new Claim(ClaimTypes.NameIdentifier,
-                    admin.Id.ToString()),
-
-                new Claim(ClaimTypes.Name,
-                    admin.FirstName + " " + admin.LastName),
-
-                new Claim(ClaimTypes.Role,
-                    admin.Role.RoleName)
-            };
-
-            var identity = new ClaimsIdentity(
-                claims,
-                CookieAuthenticationDefaults.AuthenticationScheme);
-
-            var principal = new ClaimsPrincipal(identity);
-
-            // Create authentication cookie.
-            await HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme,
-                principal);
-
-            return RedirectToAction("Index", "Admin");
+        public IActionResult AccessDenied()
+        {
+            return View();
         }
     }
 }
