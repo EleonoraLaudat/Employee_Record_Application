@@ -29,7 +29,7 @@ namespace Employee_Record_Application.Controllers
             return View();
         }
 
-        // EMPLOYEE LOGIN
+        //Employee Login
 
         [HttpGet]
         public IActionResult empLogin()
@@ -61,7 +61,7 @@ namespace Employee_Record_Application.Controllers
             return RedirectToAction("Index", "Employee");
         }
 
-        // ADMIN LOGIN
+        //Admin Login
 
         [HttpGet]
         public IActionResult adminLogin()
@@ -93,13 +93,13 @@ namespace Employee_Record_Application.Controllers
             return RedirectToAction("Index", "Admin");
         }
 
-        // SHARED AUTHENTICATION LOGIC
-
+        //Shared Authentication Method
         private async Task<bool> AuthenticateAsync(
+
             int employeeId,
             string password,
             string requiredRole)
-        {
+        {   //Verify the employee exists, has the required role, and has a password hash
             var employee = await _context.Employees
                 .Include(e => e.Role)
                 .FirstOrDefaultAsync(
@@ -113,6 +113,7 @@ namespace Employee_Record_Application.Controllers
                 return false;
             }
 
+            //Verify the password
             var result =
                 _passwordHasher.VerifyHashedPassword(
                     employee,
@@ -122,6 +123,7 @@ namespace Employee_Record_Application.Controllers
             if (result == PasswordVerificationResult.Failed)
                 return false;
 
+            //Authenticate user's identity through claims and identity/principle cookie authentication
             var claims = new List<Claim>
             {
                 new Claim(
@@ -137,14 +139,14 @@ namespace Employee_Record_Application.Controllers
                     ClaimTypes.Role,
                     employee.Role.RoleName)
             };
-
+           
             var identity = new ClaimsIdentity(
                 claims,
                 CookieAuthenticationDefaults
                     .AuthenticationScheme);
 
             var principal = new ClaimsPrincipal(identity);
-
+             
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults
                     .AuthenticationScheme,
@@ -153,7 +155,7 @@ namespace Employee_Record_Application.Controllers
             return true;
         }
 
-        // LOGOUT
+        //Logout and Access Denied Actions
 
         [HttpPost]
         [ValidateAntiForgeryToken]

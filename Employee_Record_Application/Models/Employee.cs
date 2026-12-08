@@ -18,7 +18,7 @@ namespace Employee_Record_Application.Models
 
         public string PasswordHash { get; set; }
 
-        // One-to-Many relationship with Role
+        //One-to-Many relationship with Role
 
         [ForeignKey("Role")]
         public int RoleID { get; set; }

@@ -2,30 +2,20 @@
     ViewData["Title"] = "Employee Services";
 }
 
-<div class="text-center mt-5">
+<h1>Welcome!</h1>
 
-    <h1 class="display-2 fw-bold mb-5">
-        Welcome!
-    </h1>
+<p>Please select your login type to continue.</p>
 
-    <p class="fs-4 mb-5">
-        Please select your login type to continue.
-    </p>
+<p>
+    <a asp-controller="Home"
+       asp-action="empLogin">
+        Employee Login
+    </a>
+</p>
 
-    <div class="d-flex justify-content-center gap-4">
-
-        <a asp-controller="Home"
-           asp-action="empLogin"
-           class="btn btn-primary btn-lg rounded-pill px-5 py-3 fs-4">
-            Employee Login
-        </a>
-
-        <a asp-controller="Home"
-           asp-action="adminLogin"
-           class="btn btn-primary btn-lg rounded-pill px-5 py-3 fs-4">
-            Admin Login
-        </a>
-
-    </div>
-
-</div>
+<p>
+    <a asp-controller="Home"
+       asp-action="adminLogin">
+        Admin Login
+    </a>
+</p>

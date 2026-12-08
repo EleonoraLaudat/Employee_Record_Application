@@ -4,48 +4,40 @@
     ViewData["Title"] = "Employee Profile";
 }
 
-<div class="container mt-5">
+<h1>Employee Profile</h1>
 
-    <h1>Employee Profile</h1>
+<hr />
 
-    <hr />
+<dl>
 
-    <dl class="row">
+    <dt>Employee ID</dt>
+    <dd>@Model.Id</dd>
 
-        <dt class="col-sm-3">Employee ID</dt>
-        <dd class="col-sm-9">@Model.Id</dd>
+    <dt>First Name</dt>
+    <dd>@Model.FirstName</dd>
 
-        <dt class="col-sm-3">First Name</dt>
-        <dd class="col-sm-9">@Model.FirstName</dd>
+    <dt>Last Name</dt>
+    <dd>@Model.LastName</dd>
 
-        <dt class="col-sm-3">Last Name</dt>
-        <dd class="col-sm-9">@Model.LastName</dd>
+    <dt>Date of Birth</dt>
+    <dd>@Model.DateOfBirth.ToString("yyyy-MM-dd")</dd>
 
-        <dt class="col-sm-3">Date of Birth</dt>
-        <dd class="col-sm-9">
-            @Model.DateOfBirth.ToString("yyyy-MM-dd")
-        </dd>
+    <dt>Gender</dt>
+    <dd>@Model.Gender</dd>
 
-        <dt class="col-sm-3">Gender</dt>
-        <dd class="col-sm-9">@Model.Gender</dd>
+    <dt>Email</dt>
+    <dd>@Model.Email</dd>
 
-        <dt class="col-sm-3">Email</dt>
-        <dd class="col-sm-9">@Model.Email</dd>
+    <dt>Phone Number</dt>
+    <dd>@Model.PhoneNumber</dd>
 
-        <dt class="col-sm-3">Phone Number</dt>
-        <dd class="col-sm-9">@Model.PhoneNumber</dd>
+    <dt>Address</dt>
+    <dd>@Model.Address</dd>
 
-        <dt class="col-sm-3">Address</dt>
-        <dd class="col-sm-9">@Model.Address</dd>
+    <dt>Position</dt>
+    <dd>@Model.Position</dd>
 
-        <dt class="col-sm-3">Position</dt>
-        <dd class="col-sm-9">@Model.Position</dd>
+    <dt>Salary</dt>
+    <dd>@Model.Salary.ToString("C")</dd>
 
-        <dt class="col-sm-3">Salary</dt>
-        <dd class="col-sm-9">
-            @Model.Salary.ToString("C")
-        </dd>
-
-    </dl>
-
-</div>
+</dl>

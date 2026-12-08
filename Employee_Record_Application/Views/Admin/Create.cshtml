@@ -1,0 +1,90 @@
+﻿@model Employee_Record_Application.Models.EmployeeCreateViewModel
+
+@{
+    ViewData["Title"] = "Add Employee";
+}
+
+<h1>Add Employee</h1>
+
+<hr />
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="All"></div>
+
+    <p>
+        <label asp-for="FirstName"></label>
+
+        <input asp-for="FirstName" />
+    </p>
+
+    <p>
+        <label asp-for="LastName"></label>
+
+        <input asp-for="LastName" />
+    </p>
+
+    <p>
+        <label asp-for="DateOfBirth"></label>
+
+        <input asp-for="DateOfBirth" type="date" />
+    </p>
+
+    <p>
+        <label asp-for="Gender"></label>
+
+        <input asp-for="Gender" />
+    </p>
+
+    <p>
+        <label asp-for="Email"></label>
+
+        <input asp-for="Email" />
+    </p>
+
+    <p>
+        <label asp-for="PhoneNumber"></label>
+
+        <input asp-for="PhoneNumber" />
+    </p>
+
+    <p>
+        <label asp-for="Address"></label>
+
+        <input asp-for="Address" />
+    </p>
+
+    <p>
+        <label asp-for="Position"></label>
+
+        <input asp-for="Position" />
+    </p>
+
+    <p>
+        <label asp-for="Salary"></label>
+
+        <input asp-for="Salary"
+               type="number"
+               step="0.01"
+               min="0" />
+    </p>
+
+    <p>
+        <label asp-for="Password"></label>
+
+        <input asp-for="Password" type="password" />
+    </p>
+
+    <p>
+        <input asp-for="BackgroundCheckClear" />
+
+        <label asp-for="BackgroundCheckClear"></label>
+    </p>
+
+    <button type="submit">
+        Add Employee
+    </button>
+
+    <a asp-action="empRecords">Cancel</a>
+
+</form>

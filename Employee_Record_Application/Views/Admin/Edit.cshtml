@@ -4,162 +4,102 @@
     ViewData["Title"] = "Edit Employee";
 }
 
-<div class="container mt-5 mb-5">
+<h1>Edit Employee</h1>
 
-    <h1>Edit Employee</h1>
+<hr />
 
-    <hr />
+<form asp-controller="Admin"
+      asp-action="Edit"
+      asp-route-id="@Model.Id"
+      method="post">
 
-    <form asp-controller="Admin"
-          asp-action="Edit"
-          asp-route-id="@Model.Id"
-          method="post">
+    <div asp-validation-summary="ModelOnly"></div>
 
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger">
-        </div>
+    <input asp-for="Id" type="hidden" />
 
-        <input asp-for="Id" type="hidden" />
+    <p>
+        <strong>Employee ID:</strong> @Model.Id
+    </p>
 
-        <p>
-            <strong>Employee ID:</strong> @Model.Id
-        </p>
+    <p>
+        <label asp-for="FirstName"></label>
 
-        <div class="mb-3">
+        <input asp-for="FirstName" />
 
-            <label asp-for="FirstName"
-                   class="form-label"></label>
+        <span asp-validation-for="FirstName"></span>
+    </p>
 
-            <input asp-for="FirstName"
-                   class="form-control" />
+    <p>
+        <label asp-for="LastName"></label>
 
-            <span asp-validation-for="FirstName"
-                  class="text-danger"></span>
+        <input asp-for="LastName" />
 
-        </div>
+        <span asp-validation-for="LastName"></span>
+    </p>
 
-        <div class="mb-3">
+    <p>
+        <label asp-for="DateOfBirth"></label>
 
-            <label asp-for="LastName"
-                   class="form-label"></label>
+        <input asp-for="DateOfBirth" type="date" />
 
-            <input asp-for="LastName"
-                   class="form-control" />
+        <span asp-validation-for="DateOfBirth"></span>
+    </p>
 
-            <span asp-validation-for="LastName"
-                  class="text-danger"></span>
+    <p>
+        <label asp-for="Gender"></label>
 
-        </div>
+        <input asp-for="Gender" />
 
-        <div class="mb-3">
+        <span asp-validation-for="Gender"></span>
+    </p>
 
-            <label asp-for="DateOfBirth"
-                   class="form-label"></label>
+    <p>
+        <label asp-for="Email"></label>
 
-            <input asp-for="DateOfBirth"
-                   type="date"
-                   class="form-control" />
+        <input asp-for="Email" />
 
-            <span asp-validation-for="DateOfBirth"
-                  class="text-danger"></span>
+        <span asp-validation-for="Email"></span>
+    </p>
 
-        </div>
+    <p>
+        <label asp-for="PhoneNumber"></label>
 
-        <div class="mb-3">
+        <input asp-for="PhoneNumber" />
 
-            <label asp-for="Gender"
-                   class="form-label"></label>
+        <span asp-validation-for="PhoneNumber"></span>
+    </p>
 
-            <input asp-for="Gender"
-                   class="form-control" />
+    <p>
+        <label asp-for="Address"></label>
 
-            <span asp-validation-for="Gender"
-                  class="text-danger"></span>
+        <input asp-for="Address" />
 
-        </div>
+        <span asp-validation-for="Address"></span>
+    </p>
 
-        <div class="mb-3">
+    <p>
+        <label asp-for="Position"></label>
 
-            <label asp-for="Email"
-                   class="form-label"></label>
+        <input asp-for="Position" />
 
-            <input asp-for="Email"
-                   class="form-control" />
+        <span asp-validation-for="Position"></span>
+    </p>
 
-            <span asp-validation-for="Email"
-                  class="text-danger"></span>
+    <p>
+        <label asp-for="Salary"></label>
 
-        </div>
+        <input asp-for="Salary"
+               type="number"
+               step="0.01"
+               min="0" />
 
-        <div class="mb-3">
+        <span asp-validation-for="Salary"></span>
+    </p>
 
-            <label asp-for="PhoneNumber"
-                   class="form-label"></label>
+    <button type="submit">
+        Save Changes
+    </button>
 
-            <input asp-for="PhoneNumber"
-                   class="form-control" />
+    <a asp-action="empRecords">Cancel</a>
 
-            <span asp-validation-for="PhoneNumber"
-                  class="text-danger"></span>
-
-        </div>
-
-        <div class="mb-3">
-
-            <label asp-for="Address"
-                   class="form-label"></label>
-
-            <input asp-for="Address"
-                   class="form-control" />
-
-            <span asp-validation-for="Address"
-                  class="text-danger"></span>
-
-        </div>
-
-        <div class="mb-3">
-
-            <label asp-for="Position"
-                   class="form-label"></label>
-
-            <input asp-for="Position"
-                   class="form-control" />
-
-            <span asp-validation-for="Position"
-                  class="text-danger"></span>
-
-        </div>
-
-        <div class="mb-3">
-
-            <label asp-for="Salary"
-                   class="form-label"></label>
-
-            <input asp-for="Salary"
-                   type="number"
-                   step="0.01"
-                   min="0"
-                   class="form-control" />
-
-            <span asp-validation-for="Salary"
-                  class="text-danger"></span>
-
-        </div>
-
-        <button type="submit"
-                class="btn btn-primary">
-
-            Save Changes
-
-        </button>
-
-        <a asp-action="empRecords"
-           class="btn btn-secondary">
-
-            Cancel
-
-        </a>
-
-    </form>
-
-</div>
+</form>

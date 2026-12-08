@@ -1,79 +1,55 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
+
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Employee Services</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
 
-    <style>
-            body {
-                min-height: 100vh;
-                display: flex;
-                flex-direction: column;
-            }
+    <title>@ViewData["Title"] - Local Secondary School Employee Services</title>
 
-            main {
-                flex: 1;
-            }
-
-            footer {
-                text-align: center;
-                padding: 20px;
-                background-color: #f8f9fa;
-            }
-    </style>
+    <link rel="stylesheet" href="~/css/site.css" />
 </head>
 
 <body>
 
-    <!--Header-->
-    <header class="container-fluid bg-light py-3">
+    <header>
 
-        <div class="d-flex justify-content-between
-            align-items-center">
+        <h1>Employee Services</h1>
 
-            <h1>Employee Services</h1>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <p>Logged in as: @User.Identity.Name</p>
 
-            @if (User.Identity?.IsAuthenticated == true)
-            {
-                <div class="d-flex align-items-center gap-3">
+            <form asp-controller="Home"
+                  asp-action="Logout"
+                  method="post">
 
-                    <span>@User.Identity.Name</span>
+                <button type="submit">Logout</button>
 
-                    <form asp-controller="Home"
-                          asp-action="Logout"
-                          method="post">
-
-                        <button type="submit"
-                                class="btn btn-primary">
-                            Logout
-                        </button>
-
-                    </form>
-
-                </div>
-            }
-
-        </div>
+            </form>
+        }
 
     </header>
 
-    <main class="container">
+    <main>
+
         @RenderBody()
+
     </main>
 
-    <!--Footer-->
     <footer>
-        <p class="mb-1 fw-semibold">Eleonora Laudat</p>
-        <p class="mb-0">Enterprise Software Systems</p>
-    </footer>
 
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <p>Eleonora Laudat</p>
+
+        <p>Enterprise Software Systems</p>
+
+    </footer>
 
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

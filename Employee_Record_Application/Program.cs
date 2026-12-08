@@ -8,24 +8,24 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+//Add services to the container (dependency injection).
 builder.Services.AddControllersWithViews();
 
-// Database connection
+//Db connection
 var connectionString = builder.Configuration.GetConnectionString("EmpManagementConnection");
 
 builder.Services.AddDbContext<appDBContext>(options =>
     options.UseSqlServer(connectionString));
 
-// Register repositories
+//Register repositories
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 
-// Register password hashing service
+//Register password hashing service
 builder.Services.AddScoped<IPasswordHasher<Employee>,
     PasswordHasher<Employee>>();
 
-//Register cookie authentication
+//register cookie authentication
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -54,11 +54,11 @@ if (app.Environment.IsDevelopment())
     var passwordHasher = scope.ServiceProvider
         .GetRequiredService<IPasswordHasher<Employee>>();
 
-    await DbInitializer.InitializeAsync(
-        context, passwordHasher);
+    //await DbInitializer.InitializeAsync(
+        //context, passwordHasher);
 }
 
-//Configure the HTTP request pipeline.
+//HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -69,7 +69,7 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthentication(); //Identifies the logged-in user
-app.UseAuthorization();  //Checks the user's permissions
+app.UseAuthorization();  //checks the user's permissions
 
 app.MapStaticAssets();
 
